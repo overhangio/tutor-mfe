@@ -94,6 +94,7 @@ CORE_MFE_APPS: dict[str, MFE_ATTRS_TYPE] = {
     "discussions": {
         "repository": "https://github.com/openedx/frontend-app-discussions.git",
         "port": 2002,
+        "alternate_master": "legacy-mfe",
     },
     "gradebook": {
         "repository": "https://github.com/openedx/frontend-app-gradebook.git",
@@ -179,6 +180,11 @@ CORE_FRONTEND_APPS: dict[str, FRONTEND_APP_ATTRS_TYPE] = {
     },
     "communications": {
         "npm_package": "@openedx/frontend-app-communications",
+        "npm_version": "^1.0.0-alpha || 0.0.0-dev",
+        "enabled": True,
+    },
+    "discussions": {
+        "npm_package": "@openedx/frontend-app-discussions",
         "npm_version": "^1.0.0-alpha || 0.0.0-dev",
         "enabled": True,
     },
