@@ -10,6 +10,6 @@ ENABLE_AUTHN_MICROFRONTEND = True
 {% if get_mfe("catalog") or is_frontend_app_enabled("catalog") %}
 ENABLE_CATALOG_MICROFRONTEND = True
 {% endif %}
-{% if get_mfe("communications") %}
+{% if get_mfe("communications") or is_frontend_app_enabled("communications") %}
 ENABLE_NEW_BULK_EMAIL_EXPERIENCE = True
 {% endif %}

@@ -42,6 +42,10 @@ import { profileApp } from '@openedx/frontend-app-profile';
 import { learningApp } from '@openedx/frontend-app-learning';
 {% endif %}
 
+{% if get_frontend_app("communications") %}
+import { communicationsApp } from '@openedx/frontend-app-communications';
+{% endif %}
+
 {% if get_frontend_compat_mfes() %}
 import {
   createLegacyPluginApp,
@@ -127,6 +131,10 @@ addApp(siteConfig, profileApp);
 
 {% if get_frontend_app("learning") %}
 addApp(siteConfig, learningApp);
+{% endif %}
+
+{% if get_frontend_app("communications") %}
+addApp(siteConfig, communicationsApp);
 {% endif %}
 
 {%- for mfe in iter_frontend_compat_mfes() %}
