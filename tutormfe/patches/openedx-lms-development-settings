@@ -123,7 +123,10 @@ MFE_CONFIG["ACCOUNT_PROFILE_URL"] = "http://{{ MFE_HOST }}:{{ get_mfe("profile")
 FRONTEND_SITE_CONFIG["externalRoutes"].append({"role": "org.openedx.frontend.role.profile", "url": "http://{{ MFE_HOST }}:{{ get_mfe("profile")["port"] }}/profile/"})
 {% endif %}
 
-{% if get_mfe("communications") %}
+{% if is_frontend_app_enabled("communications") %}
+COMMUNICATIONS_MICROFRONTEND_URL = "http://{{ MFE_HOST }}:{{ MFE_SITE_PORT }}/communications"
+MFE_CONFIG["SCHEDULE_EMAIL_SECTION"] = True
+{% elif get_mfe("communications") %}
 COMMUNICATIONS_MICROFRONTEND_URL = "http://{{ MFE_HOST }}:{{ get_mfe("communications")["port"] }}/communications"
 MFE_CONFIG["SCHEDULE_EMAIL_SECTION"] = True
 {% endif %}
