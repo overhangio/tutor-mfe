@@ -752,13 +752,14 @@ When frontend apps are enabled, the plugin builds a frontend-base site that bund
 Frontend apps
 ~~~~~~~~~~~~~
 
-Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with eleven core frontend apps, all enabled by default:
+Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with twelve core frontend apps, all enabled by default:
 
 - ``account`` (``@openedx/frontend-app-account``)
 - ``admin-console`` (``@openedx/frontend-app-admin-console``)
 - ``catalog`` (``@openedx/frontend-app-catalog``)
 - ``authn`` (``@openedx/frontend-app-authn``)
 - ``communications`` (``@openedx/frontend-app-communications``)
+- ``discussions`` (``@openedx/frontend-app-discussions``)
 - ``gradebook`` (``@openedx/frontend-app-gradebook``)
 - ``learner-dashboard`` (``@openedx/frontend-app-learner-dashboard``)
 - ``learning`` (``@openedx/frontend-app-learning``)
@@ -779,6 +780,8 @@ To disable apps, use the ``tutormfe.hooks.FRONTEND_APPS`` filter:
         return apps
 
 Note that if an enabled frontend app matches a legacy MFE, the legacy MFE will be effectively disabled.  This is the case for every core frontend app, unless it is disabled as in the example above.
+
+One caveat: ``discussions`` and ``learning`` have to be switched together. The Discussions sidebar in Learning only works when both are frontend apps, or both are legacy MFEs.
 
 Enabling or disabling existing apps does not require rebuilding tutor-mfe images: after a `tutor config save`, only a Tutor restart is required.
 
