@@ -1,0 +1,1 @@
+- 💥[Feature] Ship the Discussions app as a frontend app (`@openedx/frontend-app-discussions`), enabled by default; the legacy MFE now builds from the `legacy-mfe` branch. Discussions and Learning have to be switched together: the Discussions sidebar in Learning only works when both are frontend apps, or both are legacy MFEs. (by @arbrandes)
