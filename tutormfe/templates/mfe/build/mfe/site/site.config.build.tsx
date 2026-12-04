@@ -50,6 +50,10 @@ import { communicationsApp } from '@openedx/frontend-app-communications';
 import { discussionsApp } from '@openedx/frontend-app-discussions';
 {% endif %}
 
+{% if get_frontend_app("ora-grading") %}
+import { oraGradingApp } from '@openedx/frontend-app-ora-grading';
+{% endif %}
+
 {% if get_frontend_compat_mfes() %}
 import {
   createLegacyPluginApp,
@@ -143,6 +147,10 @@ addApp(siteConfig, communicationsApp);
 
 {% if get_frontend_app("discussions") %}
 addApp(siteConfig, discussionsApp);
+{% endif %}
+
+{% if get_frontend_app("ora-grading") %}
+addApp(siteConfig, oraGradingApp);
 {% endif %}
 
 {%- for mfe in iter_frontend_compat_mfes() %}
