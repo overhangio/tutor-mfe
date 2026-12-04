@@ -98,7 +98,7 @@ MFE_CONFIG["LEARNING_BASE_URL"] = "{{ "https" if ENABLE_HTTPS else "http" }}://{
 FRONTEND_SITE_CONFIG["commonAppConfig"]["LEARNING_BASE_URL"] = "{{ "https" if ENABLE_HTTPS else "http" }}://{{ MFE_HOST }}/learning"
 {% endif %}
 
-{% if get_mfe("ora-grading") %}
+{% if get_mfe("ora-grading") or is_frontend_app_enabled("ora-grading") %}
 ORA_GRADING_MICROFRONTEND_URL = "{% if ENABLE_HTTPS %}https://{% else %}http://{% endif %}{{ MFE_HOST }}/ora-grading"
 {% endif %}
 

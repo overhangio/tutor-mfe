@@ -752,7 +752,7 @@ When frontend apps are enabled, the plugin builds a frontend-base site that bund
 Frontend apps
 ~~~~~~~~~~~~~
 
-Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with eleven core frontend apps, all enabled by default:
+Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with twelve core frontend apps, all enabled by default:
 
 - ``account`` (``@openedx/frontend-app-account``)
 - ``admin-console`` (``@openedx/frontend-app-admin-console``)
@@ -764,6 +764,7 @@ Frontend apps are npm packages that plug into the frontend-base site. This plugi
 - ``learning`` (``@openedx/frontend-app-learning``)
 - ``instructor-dashboard`` (``@openedx/frontend-app-instructor-dashboard``)
 - ``notifications`` (``@openedx/frontend-app-notifications``)
+- ``ora-grading`` (``@openedx/frontend-app-ora-grading``)
 - ``profile`` (``@openedx/frontend-app-profile``)
 
 To disable apps, use the ``tutormfe.hooks.FRONTEND_APPS`` filter:
