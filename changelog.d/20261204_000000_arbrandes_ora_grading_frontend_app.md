@@ -1,0 +1,1 @@
+- 💥[Feature] Ship the ORA Grading app as a frontend app (`@openedx/frontend-app-ora-grading`), enabled by default; the legacy MFE now builds from the `legacy-mfe` branch. (by @arbrandes)

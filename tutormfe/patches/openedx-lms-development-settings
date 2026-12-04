@@ -110,7 +110,9 @@ MFE_CONFIG["LEARNING_BASE_URL"] = "http://{{ MFE_HOST }}:{{ get_mfe("learning")[
 FRONTEND_SITE_CONFIG["commonAppConfig"]["LEARNING_BASE_URL"] = "http://{{ MFE_HOST }}:{{ get_mfe("learning")["port"] }}/learning"
 {% endif %}
 
-{% if get_mfe("ora-grading") %}
+{% if is_frontend_app_enabled("ora-grading") %}
+ORA_GRADING_MICROFRONTEND_URL = "http://{{ MFE_HOST }}:{{ MFE_SITE_PORT }}/ora-grading"
+{% elif get_mfe("ora-grading") %}
 ORA_GRADING_MICROFRONTEND_URL = "http://{{ MFE_HOST }}:{{ get_mfe("ora-grading")["port"] }}/ora-grading"
 {% endif %}
 
