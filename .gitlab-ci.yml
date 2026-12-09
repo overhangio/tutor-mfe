@@ -7,6 +7,8 @@ variables:
     TUTOR_INDIGO_IMAGES: mfe
     TUTOR_PYPI_PACKAGE: tutor-mfe
     GITHUB_REPO: overhangio/tutor-mfe
+    # main and release each keep their own nightly-updated site lockfile
+    DEPLOY_MAIN_KEEP_PATHS: tutormfe/templates/mfe/build/mfe/site/package-lock.json
 
 include:
   - project: 'community/tutor-ci'
