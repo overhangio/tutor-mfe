@@ -25,6 +25,7 @@ jobs:
           pip install -e .
       - name: Render tutor templates
         run: |
+          tutor plugins disable indigo
           tutor config save
       - name: Regenerate @openedx/ scoped entries in site lockfile
         run: >
