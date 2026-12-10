@@ -2,36 +2,58 @@ name: Update site lockfile
 
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main, release]
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ matrix.branch }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install tutor (main branch) and this plugin
+      - name: Install tutor (${{ matrix.branch }} branch) and this plugin
         run: |
-          pip install git+https://github.com/overhangio/tutor.git@main
+          pip install git+https://github.com/overhangio/tutor.git@${{ matrix.branch }}
           pip install -e .
       - name: Render tutor templates
         run: |
+          tutor plugins disable indigo
           tutor config save
       - name: Regenerate @openedx/ scoped entries in site lockfile
         run: >
           tutor mfe update-site-lockfile
           --scope @openedx/
           --output tutormfe/templates/mfe/build/mfe/site/package-lock.json
+      - name: Generate token
+        id: app-token
+        uses: actions/create-github-app-token@v3.2.0
+        with:
+          app-id: ${{ secrets.PROJECT_APP_ID }}
+          private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
+          repositories: tutor-mfe
+          permission-contents: write
+          permission-pull-requests: write
       - name: Open pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: auto/update-site-lockfile
-          title: "chore: update @openedx/ entries in site package-lock.json"
+          token: ${{ steps.app-token.outputs.token }}
+          base: ${{ matrix.branch }}
+          branch: auto/update-site-lockfile-${{ matrix.branch }}
+          title: "chore: update @openedx/ entries in site package-lock.json (${{ matrix.branch }})"
           commit-message: "chore: update @openedx/ entries in site package-lock.json"
           body: |
             Automated update of `@openedx/`-scoped entries in the frontend-base site's `package-lock.json`, regenerated via `tutor mfe update-site-lockfile --scope @openedx/`.
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-operation == 'created'
+        run: gh pr merge --auto --squash "${{ steps.cpr.outputs.pull-request-number }}"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
