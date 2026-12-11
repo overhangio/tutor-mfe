@@ -46,7 +46,7 @@ grep discussions.enable_new_structure_discussions  /tmp/lms_waffle_flags.txt || 
     discussions.enable_new_structure_discussions
 {% endif %}
 
-{% if is_mfe_enabled("ora-grading") %}
+{% if is_mfe_enabled("ora-grading") or is_frontend_app_enabled("ora-grading") %}
 grep openresponseassessment.enhanced_staff_grader /tmp/lms_waffle_flags.txt || ./manage.py lms waffle_flag --create --everyone openresponseassessment.enhanced_staff_grader
 {% else %}
 ./manage.py lms waffle_delete --flags openresponseassessment.enhanced_staff_grader

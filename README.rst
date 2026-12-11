@@ -765,6 +765,7 @@ Frontend apps are npm packages that plug into the frontend-base site. This plugi
 - ``learning`` (``@openedx/frontend-app-learning``)
 - ``instructor-dashboard`` (``@openedx/frontend-app-instructor-dashboard``)
 - ``notifications`` (``@openedx/frontend-app-notifications``)
+- ``ora-grading`` (``@openedx/frontend-app-ora-grading``)
 - ``profile`` (``@openedx/frontend-app-profile``)
 
 To disable apps, use the ``tutormfe.hooks.FRONTEND_APPS`` filter:

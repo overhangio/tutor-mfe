@@ -114,6 +114,7 @@ CORE_MFE_APPS: dict[str, MFE_ATTRS_TYPE] = {
     "ora-grading": {
         "repository": "https://github.com/openedx/frontend-app-ora-grading.git",
         "port": 1993,
+        "alternate_master": "legacy-mfe",
     },
     "profile": {
         "repository": "https://github.com/openedx/frontend-app-profile.git",
@@ -185,6 +186,11 @@ CORE_FRONTEND_APPS: dict[str, FRONTEND_APP_ATTRS_TYPE] = {
     },
     "discussions": {
         "npm_package": "@openedx/frontend-app-discussions",
+        "npm_version": "^1.0.0-alpha || 0.0.0-dev",
+        "enabled": True,
+    },
+    "ora-grading": {
+        "npm_package": "@openedx/frontend-app-ora-grading",
         "npm_version": "^1.0.0-alpha || 0.0.0-dev",
         "enabled": True,
     },
