@@ -1,0 +1,1 @@
+- [Bugfix] Build every mounted frontend package when the site's dev server starts, including packages the site does not list as a dependency: each package's watcher now waits for its own build. (by @arbrandes)
