@@ -80,6 +80,8 @@ CORE_MFE_APPS: dict[str, MFE_ATTRS_TYPE] = {
     "authoring": {
         "repository": "https://github.com/openedx/frontend-app-authoring.git",
         "port": 2001,
+        # TODO(authoring-frontend-app): add "alternate_master": "legacy-mfe"
+        # once that branch is cut. Until then, master is the legacy MFE.
     },
     "account": {
         "repository": "https://github.com/openedx/frontend-app-account.git",
@@ -192,6 +194,14 @@ CORE_FRONTEND_APPS: dict[str, FRONTEND_APP_ATTRS_TYPE] = {
     "ora-grading": {
         "npm_package": "@openedx/frontend-app-ora-grading",
         "npm_version": "^1.0.0-alpha || 0.0.0-dev",
+        "enabled": True,
+    },
+    # TODO(authoring-frontend-app): drop "source" once the package is published
+    # to npm. Until then, the app is built from its conversion branch.
+    "authoring": {
+        "npm_package": "@openedx/frontend-app-authoring",
+        "npm_version": "^1.0.0-alpha || 0.0.0-dev",
+        "source": "https://github.com/openedx/frontend-app-authoring.git#frontend-base",
         "enabled": True,
     },
 }
