@@ -16,7 +16,7 @@ clean-packages:
 dev-packages:
 	# Re-establish workspace symlinks for any bind-mounted packages, and
 	# reconcile the node_modules volumes with the lockfile.
-	npm install
+	npm install --no-audit --no-fund
 	# Clean stale build artifacts from bind-mounted packages.
 	$(MAKE) clean-packages
 	$(TURBO) run watch:build dev:site

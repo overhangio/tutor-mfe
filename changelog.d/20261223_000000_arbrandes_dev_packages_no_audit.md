@@ -1,0 +1,1 @@
+- [Bugfix] Fix the `mfe-dev` container restarting in a loop when `npm install` crashed during its audit step. (by @arbrandes)
