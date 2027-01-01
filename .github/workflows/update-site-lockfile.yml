@@ -34,7 +34,7 @@ jobs:
           --output tutormfe/templates/mfe/build/mfe/site/package-lock.json
       - name: Generate token
         id: app-token
-        uses: actions/create-github-app-token@v3.2.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           app-id: ${{ secrets.PROJECT_APP_ID }}
           private-key: ${{ secrets.PROJECT_APP_PRIVATE_KEY }}
