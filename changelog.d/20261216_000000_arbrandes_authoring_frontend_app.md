@@ -1,0 +1,1 @@
+- 💥[Feature] Ship the Authoring app as a frontend app (`@openedx/frontend-app-authoring`), enabled by default. (by @arbrandes)

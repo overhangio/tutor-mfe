@@ -752,12 +752,13 @@ When frontend apps are enabled, the plugin builds a frontend-base site that bund
 Frontend apps
 ~~~~~~~~~~~~~
 
-Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with thirteen core frontend apps, all enabled by default:
+Frontend apps are npm packages that plug into the frontend-base site. This plugin ships with fourteen core frontend apps, all enabled by default:
 
 - ``account`` (``@openedx/frontend-app-account``)
 - ``admin-console`` (``@openedx/frontend-app-admin-console``)
 - ``catalog`` (``@openedx/frontend-app-catalog``)
 - ``authn`` (``@openedx/frontend-app-authn``)
+- ``authoring`` (``@openedx/frontend-app-authoring``)
 - ``communications`` (``@openedx/frontend-app-communications``)
 - ``discussions`` (``@openedx/frontend-app-discussions``)
 - ``gradebook`` (``@openedx/frontend-app-gradebook``)
